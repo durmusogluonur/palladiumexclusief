@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Palladium Exclusief - In aanbouw</title>
+    <style>
+      :root {
+        --bg: #07070d;
+        --surface: #11111a;
+        --text: #f5f7ff;
+        --muted: #b9bfd4;
+        --accent: #7f8cff;
+        --accent-2: #53d9ff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Inter, Arial, sans-serif;
+        background: radial-gradient(circle at 20% 20%, #1c1f40, var(--bg) 45%),
+          linear-gradient(160deg, #0d0d14, #06060b);
+        color: var(--text);
+        scroll-behavior: smooth;
+      }
+
+      .noise {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.04;
+        background-image: radial-gradient(#fff 0.4px, transparent 0.4px);
+        background-size: 3px 3px;
+        z-index: 1;
+      }
+
+      .hero {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        padding: 24px;
+        position: relative;
+      }
+
+      .glow {
+        position: absolute;
+        width: 480px;
+        height: 480px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(127, 140, 255, 0.26), transparent 65%);
+        filter: blur(10px);
+        animation: float 8s ease-in-out infinite;
+      }
+
+      .card {
+        max-width: 760px;
+        width: 100%;
+        padding: 36px 30px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 24px;
+        background: linear-gradient(
+          160deg,
+          rgba(255, 255, 255, 0.08),
+          rgba(255, 255, 255, 0.02)
+        );
+        backdrop-filter: blur(10px);
+        position: relative;
+        z-index: 2;
+        box-shadow: 0 10px 50px rgba(0, 0, 0, 0.45);
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: clamp(2rem, 5vw, 3.8rem);
+        letter-spacing: 0.04em;
+      }
+
+      .sub {
+        margin: 0 auto;
+        max-width: 560px;
+        color: var(--muted);
+        line-height: 1.65;
+        font-size: clamp(1rem, 2vw, 1.15rem);
+      }
+
+      .badge {
+        display: inline-block;
+        margin-bottom: 16px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(127, 140, 255, 0.45);
+        color: #dbe0ff;
+        font-size: 0.82rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .scroll-hint {
+        margin-top: 28px;
+        color: #ccd3f5;
+        opacity: 0.85;
+        font-size: 0.95rem;
+      }
+
+      .sections {
+        padding: 0 20px 120px;
+        display: grid;
+        gap: 22px;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .panel {
+        background: rgba(17, 17, 26, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        padding: 22px;
+        transform: translateY(40px);
+        opacity: 0;
+        transition: opacity 700ms ease, transform 700ms ease, border-color 700ms ease;
+      }
+
+      .panel.revealed {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .panel:hover {
+        border-color: rgba(83, 217, 255, 0.6);
+      }
+
+      .panel h2 {
+        margin: 0 0 8px;
+        font-size: 1.28rem;
+      }
+
+      .panel p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      .progress-wrap {
+        margin-top: 18px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 999px;
+        overflow: hidden;
+        height: 10px;
+      }
+
+      .progress {
+        width: 68%;
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        animation: pulse 2.8s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(-10px) translateX(-8px);
+        }
+        50% {
+          transform: translateY(14px) translateX(10px);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          filter: brightness(1);
+        }
+        50% {
+          filter: brightness(1.25);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <header class="hero">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="card">
+        <span class="badge">Binnenkort live</span>
+        <h1>Palladium Exclusief</h1>
+        <p class="sub">
+          Onze nieuwe website wordt op dit moment met zorg opgebouwd. We werken aan
+          een premium digitale ervaring met een strakke uitstraling en snelle prestaties.
+        </p>
+        <div class="progress-wrap" aria-label="Voortgang van ontwikkeling">
+          <div class="progress"></div>
+        </div>
+        <p class="scroll-hint">Scroll naar beneden om meer te zien</p>
+      </div>
+    </header>
+
+    <main class="sections">
+      <section class="panel reveal">
+        <h2>Wat kun je verwachten?</h2>
+        <p>
+          Een elegante presentatie van onze collectie, verfijnde details en een
+          gebruikservaring die past bij het exclusieve karakter van het merk.
+        </p>
+      </section>
+      <section class="panel reveal">
+        <h2>Design en animatie</h2>
+        <p>
+          We combineren subtiele bewegingen, zachte overgangen en moderne typografie
+          voor een stijlvolle beleving op desktop en mobiel.
+        </p>
+      </section>
+      <section class="panel reveal">
+        <h2>Contact</h2>
+        <p>
+          Heb je vragen of wil je als eerste op de hoogte blijven? Neem gerust contact
+          op via onze social kanalen. We lanceren binnenkort.
+        </p>
+      </section>
+    </main>
+
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("revealed");
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+
+      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
